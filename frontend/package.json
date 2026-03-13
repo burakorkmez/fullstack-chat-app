@@ -1,6 +1,7 @@
 {
-  "name": "frontend",
+  "name": "echo-frontend",
   "private": true,
+  "description": "Echo - Realtime Chat App Frontend",
   "version": "0.0.0",
   "type": "module",
   "scripts": {

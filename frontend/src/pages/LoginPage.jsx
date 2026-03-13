@@ -1,10 +1,9 @@
 import { useState } from "react";
 import { useAuthStore } from "../store/useAuthStore";
-import AuthImagePattern from "../components/AuthImagePattern";
 import { Link } from "react-router-dom";
-import { Eye, EyeOff, Loader2, Lock, Mail, MessageSquare } from "lucide-react";
+import { Eye, EyeOff, Loader2, Lock, Mail } from "lucide-react";
 
-const LoginPage = () => {
+const LoginPage = ({ onSwitchToSignup }) => {
   const [showPassword, setShowPassword] = useState(false);
   const [formData, setFormData] = useState({
     email: "",
@@ -17,6 +16,13 @@ const LoginPage = () => {
     login(formData);
   };
 
+  const handleCreateAccountClick = (e) => {
+    e.preventDefault();
+    if (onSwitchToSignup) {
+      onSwitchToSignup();
+    }
+  };
+
   return (
     <div className="h-screen grid lg:grid-cols-2">
       {/* Left Side - Form */}
@@ -25,12 +31,11 @@ const LoginPage = () => {
           {/* Logo */}
           <div className="text-center mb-8">
             <div className="flex flex-col items-center gap-2 group">
-              <div
-                className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20
-              transition-colors"
-              >
-                <MessageSquare className="w-6 h-6 text-primary" />
-              </div>
+              <img 
+                src="/assets/berserk-logo.jpeg" 
+                alt="Berserk Logo"
+                className="w-20 h-20 object-contain"
+              />
               <h1 className="text-2xl font-bold mt-2">Welcome Back</h1>
               <p className="text-base-content/60">Sign in to your account</p>
             </div>
@@ -100,20 +105,33 @@ const LoginPage = () => {
           <div className="text-center">
             <p className="text-base-content/60">
               Don&apos;t have an account?{" "}
-              <Link to="/signup" className="link link-primary">
+              <button 
+                onClick={handleCreateAccountClick}
+                className="link link-primary"
+              >
                 Create account
-              </Link>
+              </button>
+            </p>
+            <p className="text-xs font-bold mt-4" style={{ fontFamily: 'Georgia, serif' }}>
+              Sign in to continue your conversation and catch up with your messages.
             </p>
           </div>
         </div>
       </div>
 
-      {/* Right Side - Image/Pattern */}
-      <AuthImagePattern
-        title={"Welcome back!"}
-        subtitle={"Sign in to continue your conversations and catch up with your messages."}
-      />
+      {/* Right Side - Hero Background */}
+      <div 
+        className="hidden lg:flex relative bg-white items-center justify-center"
+        style={{
+          backgroundImage: 'url("/assets/hero-warrior.png")',
+          backgroundSize: 'contain',
+          backgroundPosition: 'left center',
+          backgroundRepeat: 'no-repeat',
+        }}
+      >
+      </div>
     </div>
   );
 };
+
 export default LoginPage;

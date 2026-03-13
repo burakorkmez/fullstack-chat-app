@@ -1,24 +1,38 @@
 import { useChatStore } from "../store/useChatStore";
 
-import Sidebar from "../components/Sidebar";
+import EnhancedSidebar from "../components/EnhancedSidebar";
 import NoChatSelected from "../components/NoChatSelected";
-import ChatContainer from "../components/ChatContainer";
+import EnhancedChatContainer from "../components/EnhancedChatContainer";
+import CallModal from "../components/CallModal";
+
+
 
 const HomePage = () => {
   const { selectedUser } = useChatStore();
 
   return (
-    <div className="h-screen bg-base-200">
-      <div className="flex items-center justify-center pt-20 px-4">
-        <div className="bg-base-100 rounded-lg shadow-cl w-full max-w-6xl h-[calc(100vh-8rem)]">
-          <div className="flex h-full rounded-lg overflow-hidden">
-            <Sidebar />
+    <div className="h-screen bg-base-200 overflow-hidden pt-16">
+      <CallModal />
+      <div className="flex h-full">
+        {/* Enhanced Sidebar - Hidden on mobile when chat is selected */}
+        <div className={`
+          ${selectedUser ? 'hidden lg:flex' : 'flex'}
+          flex-shrink-0
+        `}>
+          <EnhancedSidebar />
+        </div>
 
-            {!selectedUser ? <NoChatSelected /> : <ChatContainer />}
-          </div>
+        {/* Enhanced Chat Area */}
+        <div className={`
+          flex-1 flex flex-col
+          ${selectedUser ? 'flex' : 'hidden lg:flex'}
+        `}>
+          {selectedUser ? <EnhancedChatContainer /> : <NoChatSelected />}
         </div>
       </div>
     </div>
   );
 };
+
 export default HomePage;
+

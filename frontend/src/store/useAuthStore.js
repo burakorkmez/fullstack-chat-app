@@ -3,7 +3,7 @@ import { axiosInstance } from "../lib/axios.js";
 import toast from "react-hot-toast";
 import { io } from "socket.io-client";
 
-const BASE_URL = import.meta.env.MODE === "development" ? "http://localhost:5001" : "/";
+const BASE_URL = import.meta.env.MODE === "development" ? "http://localhost:5002" : "/";
 
 export const useAuthStore = create((set, get) => ({
   authUser: null,
@@ -77,6 +77,30 @@ export const useAuthStore = create((set, get) => ({
     } catch (error) {
       console.log("error in update profile:", error);
       toast.error(error.response.data.message);
+    } finally {
+      set({ isUpdatingProfile: false });
+    }
+  },
+
+  uploadProfilePicture: async (file) => {
+    set({ isUpdatingProfile: true });
+    try {
+      const formData = new FormData();
+      formData.append('profilePic', file);
+      
+      const res = await axiosInstance.post("/auth/upload-profile-pic", formData, {
+        headers: {
+          'Content-Type': 'multipart/form-data',
+        },
+      });
+      
+      set({ authUser: res.data });
+      toast.success("Profile picture updated successfully");
+      return res.data;
+    } catch (error) {
+      console.log("error in upload profile picture:", error);
+      toast.error(error.response.data.message);
+      throw error;
     } finally {
       set({ isUpdatingProfile: false });
     }

@@ -1,3 +1,131 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn,
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Auth Container Sliding Animation */
+.auth-container {
+  position: relative;
+  overflow: hidden;
+  transform: translateZ(0); /* GPU acceleration */
+  backface-visibility: hidden;
+}
+
+.auth-slider {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform: translateZ(0); /* GPU acceleration */
+}
+
+.auth-panel {
+  transition: transform 0.5s ease-in-out, opacity 0.4s ease-in-out;
+  will-change: transform, opacity;
+  transform: translateZ(0); /* GPU acceleration */
+  backface-visibility: hidden;
+}
+
+.auth-slider.active .login-panel {
+  transform: translateX(-100%);
+  opacity: 0;
+}
+
+.auth-slider.active .signup-panel {
+  transform: translateX(0%);
+  opacity: 1;
+}
+
+.login-panel {
+  transform: translateX(0%);
+  opacity: 1;
+}
+
+.signup-panel {
+  transform: translateX(100%);
+  opacity: 0;
+}
+
+/* Diagonal Overlay Animation */
+.auth-overlay {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: inherit; /* No new colors */
+  transform: rotate(45deg) translateX(-120%);
+  transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+  pointer-events: none;
+  z-index: 5;
+  will-change: transform;
+}
+
+.auth-slider.active ~ .auth-overlay {
+  transform: rotate(45deg) translateX(0%);
+}
+
+/* Button micro-interactions */
+.btn {
+  transition: transform 100ms ease-out;
+  transform: translateZ(0); /* GPU acceleration */
+  backface-visibility: hidden;
+}
+
+.btn:hover {
+  transform: scale(1.02) translateZ(0);
+}
+
+.btn:active {
+  transform: scale(0.98) translateZ(0);
+  transition: transform 80ms ease-out;
+}
+
+/* Modal/dropdown animations */
+.modal-enter {
+  animation: modalFadeIn 180ms ease-out;
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Custom scrollbar for chat messages */
+.overflow-y-auto::-webkit-scrollbar {
+  width: 6px;
+}
+
+.overflow-y-auto::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.overflow-y-auto::-webkit-scrollbar-thumb {
+  background: currentColor;
+  border-radius: 3px;
+  opacity: 0.2;
+}
+
+.overflow-y-auto::-webkit-scrollbar-thumb:hover {
+  opacity: 0.3;
+}
